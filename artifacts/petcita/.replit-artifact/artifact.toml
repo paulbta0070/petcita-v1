@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PetCita"
+version = "1.0.0"
+id = "artifacts/petcita"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21875
+
+[services.development]
+run = "pnpm --filter @workspace/petcita run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/petcita", "run", "build" ]
+publicDir = "artifacts/petcita/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21875"
+BASE_PATH = "/"
